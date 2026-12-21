@@ -1,0 +1,14 @@
+{
+  "folders": [
+    { "name": "Mini jeux mobile", "path": "." },
+    { "name": "Tri de Potions", "path": "jeux/tri-potions" }
+  ],
+  "settings": {
+    "rust-analyzer.cargo.target": "wasm32-unknown-unknown",
+    "rust-analyzer.check.allTargets": false,
+    "files.exclude": { "**/target": true }
+  },
+  "extensions": {
+    "recommendations": ["rust-lang.rust-analyzer"]
+  }
+}

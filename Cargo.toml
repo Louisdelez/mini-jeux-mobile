@@ -1,0 +1,24 @@
+# Workspace Cargo « Mini jeux mobile »
+# Chaque mini-jeu est une crate dans jeux/<nom>, compilée en WebAssembly
+# et servie comme PWA (iPhone, Android, PC) depuis jeux/<nom>/web.
+[workspace]
+resolver = "3"
+members = ["jeux/*"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+# Version épinglée : doit correspondre à la CLI `wasm-bindgen` installée (0.2.130).
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3.107"
+web-sys = "0.3.107"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

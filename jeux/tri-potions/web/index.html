@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Tri de Potions</title>
+  <meta name="description" content="Trie les potions colorées : une seule couleur par flacon !">
+  <meta name="theme-color" content="#1c1440">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Potions">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre-haut">
+    <button id="btn-son" class="rond" aria-label="Son activé / coupé" title="Son">
+      <svg class="ico-son" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ondes" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="barre" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="centre">
+      <div class="titre-niveau">Niveau <b id="niveau">1</b></div>
+      <div class="infos">
+        <span id="score-boite" class="score" title="Score total">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4V3zm0 4H5v1a3 3 0 0 0 2 2.8V7zm10 0v3.8A3 3 0 0 0 19 8V7h-2z"/></svg>
+          <b id="score">0</b>
+        </span>
+        <span id="coups-boite" class="coups" title="Coups joués / objectif pour 3 étoiles">Coups <b id="coups">0</b><span class="sur">/<span id="objectif">0</span></span></span>
+      </div>
+    </div>
+    <button id="btn-recommencer" class="rond" aria-label="Recommencer le niveau" title="Recommencer (R)">
+      <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+    </button>
+  </header>
+
+  <main id="scene">
+    <canvas id="jeu" aria-label="Plateau de flacons"></canvas>
+  </main>
+
+  <footer class="barre-bas">
+    <button id="btn-annuler" class="action" title="Annuler (Z)">
+      <svg viewBox="0 0 24 24"><path d="M9 7V3L2 9l7 6v-4c5 0 8.5 1.5 11 5-1-5-4-9-11-9z"/></svg>
+      <span>Annuler</span>
+    </button>
+    <button id="btn-indice" class="action" title="Indice (H)">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
+      <span>Indice</span>
+      <i id="nb-indices" class="pastille">3</i>
+    </button>
+    <button id="btn-bonus" class="action" title="Ajouter un flacon vide">
+      <svg viewBox="0 0 24 24"><path d="M9 2h6v2h-1v4.2l4.4 7.6A4 4 0 0 1 15 22H9a4 4 0 0 1-3.4-6.2L10 8.2V4H9V2zm3 9.5L9.5 16h5L12 11.5z"/></svg>
+      <span>+ Flacon</span>
+    </button>
+  </footer>
+
+  <div id="victoire" class="voile" role="dialog" aria-live="polite">
+    <div class="carte">
+      <div class="etoiles"><span id="etoile-0">★</span><span id="etoile-1">★</span><span id="etoile-2">★</span></div>
+      <h1 id="victoire-titre">Bravo !</h1>
+      <p>Niveau <b id="victoire-niveau">1</b> terminé en <b id="victoire-coups">0</b> coups</p>
+      <ul id="bilan" class="bilan"></ul>
+      <div class="gain">+<b id="victoire-points">0</b></div>
+      <p class="total">Score total <b id="victoire-score">0</b></p>
+      <button id="btn-suivant" class="principal">Niveau suivant</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="chargement">Préparation des potions…</div>
+
+  <script type="module">
+    import init from './pkg/tri_potions.js';
+    init().catch((e) => {
+      console.error(e);
+      document.getElementById('chargement').textContent = 'Impossible de charger le jeu 😢';
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    // Empêche le zoom par pincement / double-tap sur iOS.
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+    document.addEventListener('dblclick', (e) => e.preventDefault());
+  </script>
+</body>
+</html>

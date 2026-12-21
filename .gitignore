@@ -1,0 +1,4 @@
+/target
+jeux/*/web/pkg/
+.DS_Store
+.tmp/

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Fourmis Gourmandes</title>
+  <meta name="description" content="Envoie les fourmis grignoter l'image, couleur par couleur, sans bloquer tes cases !">
+  <meta name="theme-color" content="#4f8a2b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fourmis">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre-haut">
+    <button id="btn-pause" class="rond" aria-label="Pause" title="Pause (P)">
+      <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+    </button>
+    <div class="centre">
+      <div class="titre-niveau">Niveau <b id="niveau">1</b></div>
+      <div class="infos">
+        <span id="nom-image" class="nom-image"></span>
+        <span class="score" title="Score total">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4V3zm0 4H5v1a3 3 0 0 0 2 2.8V7zm10 0v3.8A3 3 0 0 0 19 8V7h-2z"/></svg>
+          <b id="score">0</b>
+        </span>
+      </div>
+    </div>
+    <button id="btn-vitesse" class="vitesse" aria-label="Vitesse ×2" title="Vitesse ×2">
+      <svg viewBox="0 0 24 24"><path d="M3 6l8 6-8 6V6zm9 0l8 6-8 6V6z"/></svg>
+      <span>×2</span>
+    </button>
+  </header>
+
+  <main id="scene">
+    <canvas id="jeu" aria-label="Image à grignoter, fourmilière, cases et colonnes de tuiles"></canvas>
+    <div id="consigne" class="consigne" role="status"></div>
+  </main>
+
+  <footer class="barre-bas">
+    <button id="btn-case" class="bonus" title="Ajoute une case">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>+ Case</span>
+      <i id="nb-case" class="pastille">0</i>
+    </button>
+    <button id="btn-pince" class="bonus" title="Prends n'importe quelle tuile d'une colonne">
+      <svg viewBox="0 0 24 24"><path d="M7 2.5l4.2 11.6M17 2.5l-4.2 11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="14" width="6" height="7.5" rx="2"/></svg>
+      <span>Pince</span>
+      <i id="nb-pince" class="pastille">0</i>
+    </button>
+    <button id="btn-renvoi" class="bonus" title="Renvoie une tuile d'une case vers les colonnes">
+      <svg viewBox="0 0 24 24"><path d="M12 4l6 6h-4v5h-4v-5H6l6-6z"/><rect x="5" y="17.5" width="14" height="3" rx="1.5"/></svg>
+      <span>Renvoi</span>
+      <i id="nb-renvoi" class="pastille">0</i>
+    </button>
+  </footer>
+
+  <div id="victoire" class="voile" role="dialog" aria-live="polite" aria-labelledby="victoire-titre">
+    <div class="carte">
+      <div class="etoiles" aria-label="Étoiles"><span id="etoile-0">★</span><span id="etoile-1">★</span><span id="etoile-2">★</span></div>
+      <h1 id="victoire-titre">Miam !</h1>
+      <p>Niveau <b id="victoire-niveau">1</b> : <b id="victoire-nom"></b> dévoré.</p>
+      <div class="cadre-apercu"><canvas id="apercu" width="10" height="10"></canvas></div>
+      <ul id="bilan" class="bilan"></ul>
+      <div class="points">+<b id="victoire-points">0</b></div>
+      <p class="total">Score total <b id="victoire-score">0</b></p>
+      <p class="gain">Bonus gagné : <b id="victoire-bonus"></b></p>
+      <button id="btn-suivant" class="principal">Niveau suivant</button>
+    </div>
+  </div>
+
+  <div id="bloque" class="voile" role="dialog" aria-labelledby="bloque-titre">
+    <div class="carte">
+      <h1 id="bloque-titre">Plus de place !</h1>
+      <p>Les fourmis n'atteignent aucune des couleurs de tes cases.</p>
+      <div class="choix">
+        <button id="bloque-renvoi" class="secondaire">Renvoyer une tuile <i id="bloque-renvoi-nb" class="pastille">0</i></button>
+        <button id="bloque-case" class="secondaire">Ajouter une case <i id="bloque-case-nb" class="pastille">0</i></button>
+        <button id="bloque-recommencer" class="principal">Recommencer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="voile" role="dialog" aria-labelledby="pause-titre">
+    <div class="carte">
+      <h1 id="pause-titre">Pause</h1>
+      <div class="choix">
+        <button id="btn-reprendre" class="principal">Reprendre</button>
+        <button id="btn-recommencer" class="secondaire">Recommencer le niveau</button>
+        <button id="btn-son" class="secondaire son">
+          <svg class="ico-son" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ondes" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="barre" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="txt-on">Son activé</span><span class="txt-off">Son coupé</span>
+        </button>
+      </div>
+      <p class="aide">Touche la tuile du haut d'une colonne : elle va dans une case et les fourmis partent croquer les pixels de sa couleur, en partant du bas de l'image (côté fourmilière). Une couleur n'est accessible que si elle touche le bas ou un trou déjà creusé : ne remplis pas tes cases avec des couleurs encore hors d'atteinte ! Chaque pixel croqué rapporte 10 points et chaque tuile vidée 50 points, multipliés par le combo (jusqu'à ×5) quand les tuiles se vident à la suite.</p>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="chargement">Les fourmis se réveillent…</div>
+
+  <script type="module">
+    import init from './pkg/fourmis_gourmandes.js';
+    init().catch((e) => {
+      console.error(e);
+      document.getElementById('chargement').textContent = 'Impossible de charger le jeu.';
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    // Empêche le zoom par pincement / double-tap sur iOS.
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+    document.addEventListener('dblclick', (e) => e.preventDefault());
+  </script>
+</body>
+</html>

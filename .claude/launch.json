@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tri-potions",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8137",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "jeux/tri-potions/web"
+      ],
+      "port": 8137
+    },
+    {
+      "name": "fourmis-gourmandes",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8138",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "jeux/fourmis-gourmandes/web"
+      ],
+      "port": 8138
+    }
+  ]
+}
