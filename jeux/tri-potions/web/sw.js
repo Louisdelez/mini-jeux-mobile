@@ -1,6 +1,6 @@
 // Service worker : le jeu fonctionne hors ligne une fois installé.
 // VERSION est mise à jour automatiquement par build.sh à chaque compilation.
-const VERSION = '20261222-011817';
+const VERSION = '20261222-115511';
 const CACHE = `tri-potions-${VERSION}`;
 const FICHIERS = [
   './',
@@ -33,7 +33,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' }) // revérifie auprès du serveur : pas de page périmée
       .then((rep) => {
         if (rep.ok && new URL(e.request.url).origin === location.origin) {
           const copie = rep.clone();

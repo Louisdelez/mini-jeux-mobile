@@ -71,6 +71,17 @@ struct TexteFlottant {
 /// Compteur animé du bilan de victoire : (score avant, points gagnés, début).
 type Compteur = (u64, u32, f64);
 
+/// Petite vibration si le navigateur la propose. Safari sur iPhone n'a pas
+/// `navigator.vibrate` : l'appeler quand même lève une exception JS qui casse
+/// le jeu (l'état reste emprunté et plus rien ne répond).
+fn vibrer(fenetre: &web_sys::Window, ms: u32) {
+    let nav = fenetre.navigator();
+    let dispo = js_sys::Reflect::get(&nav, &JsValue::from_str("vibrate")).map(|f| f.is_function()).unwrap_or(false);
+    if dispo {
+        let _ = nav.vibrate_with_duration(ms);
+    }
+}
+
 /// 12345 → « 12 345 ».
 fn formater(n: u64) -> String {
     let chiffres = n.to_string();
@@ -694,7 +705,7 @@ impl Jeu {
             if self.plateau.flacons[vers].est_complet() {
                 self.etincelles(vers);
                 self.audio.complet();
-                let _ = self.fenetre.navigator().vibrate_with_duration(25);
+                vibrer(&self.fenetre, 25);
             }
         }
         if !self.versements.is_empty() {
