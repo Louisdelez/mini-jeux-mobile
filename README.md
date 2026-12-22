@@ -95,10 +95,28 @@ statiques) :
 - Tests : `cargo test -p fourmis-gourmandes --release`. Difficulté (part de parties gagnées en jouant
   au hasard) : `cargo run -p fourmis-gourmandes --release --example difficulte`.
 
+## En ligne : le Hub mobile d'Epicube
+
+Les jeux sont publiés dans la boutique **Epicube Hub mobile**, qui les héberge :
+
+- Tri de Potions : <https://mobile.epicube.ch/jeux/tri-potions/>
+- Fourmis Gourmandes : <https://mobile.epicube.ch/jeux/fourmis-gourmandes/>
+
+Le frontal d'epicube.ch sert le dossier `web/` de chaque jeu (fichiers statiques) sous
+`/jeux/<nom>/`. Plusieurs applications partagent donc la même adresse : chaque jeu garde ses
+sauvegardes sous des clés à son nom (`<nom>/…`) et son service worker n'efface que ses propres
+caches (`<nom>-…`). La page n'a aucun script en ligne (`demarrage.js`) : elle est servie avec une
+politique de sécurité stricte (`script-src 'self' 'wasm-unsafe-eval'`).
+
+Mettre à jour un jeu en ligne : `./build.sh <nom>`, puis déposer le contenu de `jeux/<nom>/web/`
+dans `/var/www/epicube-jeux/<nom>/` sur le frontal. Sa fiche dans la boutique se règle dans le
+panneau d'administration d'Epicube (Jeux → le jeu → Modifier).
+
 ## Ajouter un nouveau mini-jeu
 
 1. Créer `jeux/<nom>/` avec un `Cargo.toml` (`crate-type = ["cdylib", "rlib"]`) et un dossier `web/`.
 2. `./build.sh <nom>` puis `./serve.sh <nom>`.
+3. Pas de script en ligne dans la page ; le service worker n'efface que les caches `<nom>-…`.
 
 ## Licence
 

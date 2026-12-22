@@ -1,10 +1,11 @@
 // Service worker : le jeu fonctionne hors ligne une fois installé.
 // VERSION est mise à jour automatiquement par build.sh à chaque compilation.
-const VERSION = '20261221-222405';
+const VERSION = '20261222-011817';
 const CACHE = `tri-potions-${VERSION}`;
 const FICHIERS = [
   './',
   './index.html',
+  './demarrage.js',
   './style.css',
   './manifest.webmanifest',
   './pkg/tri_potions.js',
@@ -18,10 +19,12 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
 });
 
+// Seuls les anciens caches de ce jeu sont effacés : d'autres applications (le Hub mobile, les
+// autres jeux) peuvent vivre sur la même adresse.
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((cles) => Promise.all(cles.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((cles) => Promise.all(cles.filter((k) => k.startsWith('tri-potions-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

@@ -70,18 +70,6 @@
   <div id="toast" role="status"></div>
   <div id="chargement">Préparation des potions…</div>
 
-  <script type="module">
-    import init from './pkg/tri_potions.js';
-    init().catch((e) => {
-      console.error(e);
-      document.getElementById('chargement').textContent = 'Impossible de charger le jeu 😢';
-    });
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-    // Empêche le zoom par pincement / double-tap sur iOS.
-    document.addEventListener('gesturestart', (e) => e.preventDefault());
-    document.addEventListener('dblclick', (e) => e.preventDefault());
-  </script>
+  <script type="module" src="demarrage.js"></script>
 </body>
 </html>
