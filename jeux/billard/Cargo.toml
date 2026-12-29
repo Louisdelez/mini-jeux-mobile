@@ -1,0 +1,24 @@
+[package]
+name = "billard"
+description = "Billard : jeu de la 8, contre l'ordinateur ou à deux (PWA Rust/WebAssembly)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+  "console", "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement",
+  "HtmlButtonElement", "CanvasRenderingContext2d", "CanvasGradient", "CanvasWindingRule", "CssStyleDeclaration", "DomRect", "ImageData",
+  "DomTokenList", "Event", "EventTarget", "MouseEvent", "PointerEvent", "KeyboardEvent",
+  "Storage", "Navigator", "Location", "AudioContext", "BaseAudioContext", "AudioNode", "AudioParam",
+  "AudioDestinationNode", "AudioScheduledSourceNode", "OscillatorNode", "OscillatorType",
+  "GainNode", "AudioBuffer", "AudioBufferSourceNode", "BiquadFilterNode", "BiquadFilterType",
+]

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Billard</title>
+  <meta name="description" content="Le jeu de la 8, contre l'ordinateur ou à deux sur le même téléphone.">
+  <meta name="theme-color" content="#3b2030">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Billard">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre-haut">
+    <div id="joueur-0" class="joueur">
+      <b id="nom-0">Toi</b>
+      <div id="billes-0" class="billes"></div>
+    </div>
+    <button id="btn-pause" class="rond" aria-label="Pause" title="Pause (P)">
+      <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+    </button>
+    <div id="joueur-1" class="joueur">
+      <b id="nom-1">Ordinateur</b>
+      <div id="billes-1" class="billes"></div>
+    </div>
+  </header>
+
+  <main id="scene">
+    <canvas id="jeu" aria-label="Table de billard, jauge de puissance et bouton d'effet"></canvas>
+    <div id="toast" role="status"></div>
+  </main>
+
+  <div id="menu" class="voile" role="dialog" aria-labelledby="menu-titre">
+    <div class="carte">
+      <h1 id="menu-titre">Billard</h1>
+      <p>Rentre toutes tes billes, puis la 8.</p>
+      <div class="choix">
+        <button id="btn-continuer" class="principal cache">Reprendre la partie</button>
+        <h2>Contre l'ordinateur</h2>
+        <button id="btn-niveau-0" class="secondaire niveau"><span>Facile</span><small id="stats-0"></small></button>
+        <button id="btn-niveau-1" class="secondaire niveau"><span>Moyen</span><small id="stats-1"></small></button>
+        <button id="btn-niveau-2" class="secondaire niveau"><span>Difficile</span><small id="stats-2"></small></button>
+        <h2>Sans l'ordinateur</h2>
+        <button id="btn-entrainement" class="secondaire niveau"><span>Entraînement</span><small id="stats-entrainement"></small></button>
+        <button id="btn-deux" class="secondaire niveau"><span>À deux</span><small>Même téléphone</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="exercices" class="voile" role="dialog" aria-labelledby="exercices-titre">
+    <div class="carte">
+      <h1 id="exercices-titre">Entraînement</h1>
+      <p>Réussis chaque figure 1, 3 puis 5 fois de suite. Pour vider une table, chaque raté coûte une étoile.</p>
+      <div id="liste-exercices"></div>
+      <div class="choix"><button id="btn-exercices-retour" class="secondaire">Retour au menu</button></div>
+    </div>
+  </div>
+
+  <div id="effet" class="voile" role="dialog" aria-labelledby="effet-titre">
+    <div class="carte">
+      <h1 id="effet-titre">Effet</h1>
+      <p>Touche l'endroit où la queue frappe la blanche.</p>
+      <div id="effet-boule"><i id="effet-point"></i></div>
+      <p id="effet-texte" class="effet-texte"></p>
+      <div class="choix cote-a-cote">
+        <button id="btn-effet-centre" class="secondaire">Recentrer</button>
+        <button id="btn-effet-ok" class="principal">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="voile" role="dialog" aria-labelledby="pause-titre">
+    <div class="carte">
+      <h1 id="pause-titre">Pause</h1>
+      <div class="choix">
+        <button id="btn-reprendre" class="principal">Reprendre</button>
+        <button id="btn-recommencer" class="secondaire">Nouvelle partie</button>
+        <button id="btn-menu" class="secondaire">Changer d'adversaire</button>
+        <button id="btn-son" class="secondaire son">
+          <svg class="ico-son" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ondes" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="barre" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="txt-on">Son activé</span><span class="txt-off">Son coupé</span>
+        </button>
+      </div>
+      <ul class="aide">
+        <li><b>Viser</b> : glisse sur la table, ou touche l'endroit visé. Plus ton doigt est loin de la blanche, plus c'est précis.</li>
+        <li><b>Tirer</b> : tire la queue de droite vers le bas, puis relâche. Remonte tout en haut pour annuler.</li>
+        <li><b>Effet</b> : touche la petite blanche en bas à droite.</li>
+        <li><b>Tes billes</b> : la première bille rentrée après la casse décide qui a les pleines et qui a les rayées.</li>
+        <li><b>Faute</b> : si la blanche tombe, ne touche rien ou touche d'abord une mauvaise bille, l'autre place la blanche où il veut.</li>
+        <li><b>La 8</b> : rentre-la en dernier. Trop tôt ou sur une faute, c'est perdu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="fin" class="voile" role="dialog" aria-live="polite" aria-labelledby="fin-titre">
+    <div class="carte">
+      <h1 id="fin-titre">Gagné !</h1>
+      <p id="fin-raison"></p>
+      <p id="fin-bilan" class="bilan"></p>
+      <div class="choix">
+        <button id="btn-exercice-suivant" class="principal cache">Exercice suivant</button>
+        <button id="btn-rejouer" class="principal">Rejouer</button>
+        <button id="btn-fin-menu" class="secondaire">Changer d'adversaire</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chargement">On place les billes…</div>
+
+  <script type="module" src="demarrage.js"></script>
+</body>
+</html>

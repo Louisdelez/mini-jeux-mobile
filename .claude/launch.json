@@ -28,6 +28,20 @@
         "jeux/fourmis-gourmandes/web"
       ],
       "port": 8138
+    },
+    {
+      "name": "billard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8139",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "jeux/billard/web"
+      ],
+      "port": 8139
     }
   ]
 }

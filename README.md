@@ -11,10 +11,12 @@ sur iPhone, Android et PC depuis le navigateur, et jouables hors ligne.
 | `Mini jeux mobile.code-workspace` | Workspace VS Code (ouvrir ce fichier) |
 | `jeux/tri-potions/` | **Tri de Potions** : trier les liquides colorés, une couleur par flacon |
 | `jeux/fourmis-gourmandes/` | **Fourmis Gourmandes** : des fourmis grignotent une image pixel par pixel |
+| `jeux/billard/` | **Billard** : le jeu de la 8, contre l'ordinateur, à deux ou à l'entraînement |
 | `build.sh` | Compile un jeu en WASM et prépare sa PWA |
 | `serve.sh` | Sert un jeu en local (PC + téléphone du même Wi-Fi) |
 | `outils/icones.py` | Génère les icônes PNG de Tri de Potions (sans dépendance) |
 | `outils/icones_fourmis.py` | Génère les icônes PNG de Fourmis Gourmandes |
+| `outils/icones_billard.py` | Génère les icônes PNG de Billard |
 
 ## Prérequis
 
@@ -94,6 +96,34 @@ statiques) :
   Chaque niveau est construit en mangeant l'image tuile par tuile : il est toujours soluble.
 - Tests : `cargo test -p fourmis-gourmandes --release`. Difficulté (part de parties gagnées en jouant
   au hasard) : `cargo run -p fourmis-gourmandes --release --example difficulte`.
+
+## Billard — règles
+
+```bash
+./build.sh billard
+./serve.sh billard 8139
+```
+
+- Contre l'ordinateur (facile, moyen, difficile) ou à deux sur le même téléphone.
+- **Viser** : glisser sur la table, ou toucher l'endroit visé. **Tirer** : tirer la queue de droite vers le
+  bas puis relâcher (tout en haut, le coup est annulé). **Effet** : la petite blanche en bas à droite.
+  Au clavier : ← → pour viser (Maj pour aller vite), ↓ ↑ pour la force, Entrée pour tirer, E pour l'effet, P pour la pause.
+- La première bille rentrée après la casse décide qui a les pleines (1 à 7) et qui a les rayées (9 à 15).
+  Rentrer une de ses billes fait rejouer.
+- **Faute** si la blanche tombe, ne touche rien, ou touche d'abord une mauvaise bille : l'adversaire place
+  la blanche où il veut. Il n'y a pas de faute quand aucune bille ne touche une bande.
+- **La 8** se rentre en dernier, dans n'importe quelle poche. Trop tôt ou sur une faute, la partie est perdue.
+  À la casse, elle est simplement remise sur la mouche.
+- La partie en cours est sauvegardée à chaque tour (« Reprendre la partie »), ainsi que les victoires par niveau.
+- **Entraînement** (seul) : 14 exercices et une table libre, décrits dans `src/entrainement.rs`. Un coup unique
+  (coupe, arrêt, coulé, rétro, combinaison, bandes…) rapporte ★ à la première réussite, ★★ à 3 de suite et
+  ★★★ à 5 de suite ; le côté et la place de la blanche changent à chaque réussite. Une table à vider
+  (la ligne, le cercle, le L) rapporte ★★★ sans rater, ★★ avec un raté, ★ sinon.
+  Les étoiles sont sauvegardées, et s'entraîner n'efface pas la partie en cours.
+- `src/physique.rs` simule glissement, roulement, effets et bandes. L'ordinateur (`src/ia.rs`) simule ses coups
+  avec cette même physique, puis vise avec un tremblement qui dépend du niveau.
+- Tests : `cargo test -p billard --release` (ils vérifient aussi que chaque coup d'entraînement est faisable). Force des niveaux (l'ordinateur contre lui-même) :
+  `cargo run -p billard --release --example duel`.
 
 ## En ligne : le Hub mobile d'Epicube
 
