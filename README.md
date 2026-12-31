@@ -12,11 +12,14 @@ sur iPhone, Android et PC depuis le navigateur, et jouables hors ligne.
 | `jeux/tri-potions/` | **Tri de Potions** : trier les liquides colorés, une couleur par flacon |
 | `jeux/fourmis-gourmandes/` | **Fourmis Gourmandes** : des fourmis grignotent une image pixel par pixel |
 | `jeux/billard/` | **Billard** : le jeu de la 8, contre l'ordinateur, à deux ou à l'entraînement |
+| `jeux/capybains/` | **Capybains** : un tycoon tout doux en pixel art, des bains pastel dans les nuages |
 | `build.sh` | Compile un jeu en WASM et prépare sa PWA |
 | `serve.sh` | Sert un jeu en local (PC + téléphone du même Wi-Fi) |
 | `outils/icones.py` | Génère les icônes PNG de Tri de Potions (sans dépendance) |
 | `outils/icones_fourmis.py` | Génère les icônes PNG de Fourmis Gourmandes |
 | `outils/icones_billard.py` | Génère les icônes PNG de Billard |
+| `outils/icones_capybains.py` | Génère les icônes PNG de Capybains |
+| `outils/police_capybains.py` | Génère la police en pixels de Capybains (normale et grasse) |
 
 ## Prérequis
 
@@ -124,6 +127,32 @@ statiques) :
   avec cette même physique, puis vise avec un tremblement qui dépend du niveau.
 - Tests : `cargo test -p billard --release` (ils vérifient aussi que chaque coup d'entraînement est faisable). Force des niveaux (l'ordinateur contre lui-même) :
   `cargo run -p billard --release --example duel`.
+
+## Capybains — règles
+
+```bash
+./build.sh capybains
+./serve.sh capybains 8140
+```
+
+- Des îles pastel flottent dans le ciel. On y ouvre des bains et des coins repos, et des petites bêtes
+  arrivent sur leur nuage pour s'y détendre. **Rien ne presse** : pas de chrono, pas de client fâché, rien à perdre.
+- Chaque visite laisse des **yuzus**. Les toucher les ramasse ; oubliés, ils rejoignent le compteur tout seuls.
+- Une **étiquette avec un prix** se touche pour construire un lieu ou découvrir l'île suivante (elle devient rose
+  quand il y a de quoi). Une **petite fleur** au-dessus d'un lieu : il peut être embelli. Toucher un lieu ouvre sa
+  fiche (5 fleurs, le gain par visite, les places).
+- 5 îles, 2 lieux par île, 5 niveaux par lieu. Il faut environ 80 minutes pour tout fleurir, en plusieurs fois.
+- **Toucher une bête** la caresse. Il y a 10 espèces à rencontrer, rangées dans l'album des copains.
+- De temps en temps, un nuage passe avec un cadeau. Le jour et la nuit se suivent en 8 minutes.
+- Pendant une absence, les yuzus continuent d'arriver, de moins en moins vite : une nuit vaut une demi-heure de jeu.
+- Sur ordinateur : molette ou ↑ ↓ pour changer d'île, Échap pour fermer, M pour la musique.
+- **Dessin** : les objets sont modelés en 3D par le code (`src/sdf.rs`, `src/modeles.rs`, `src/betes.rs`,
+  `src/decor.rs`), puis dessinés sur une toute petite image, sans lissage, avec des couleurs en aplats, des contours
+  d'un pixel et des trames (`src/nuanceurs/`). Les visages, les cœurs et les icônes sont dessinés pixel par pixel
+  (`src/pixels.rs`). `--p` (la taille d'un pixel d'art) est commun au monde et à l'interface.
+- **Musique** : écrite mesure par mesure pendant qu'on joue (`src/musique.rs`), sans aucun fichier son.
+- Tests : `cargo test -p capybains --release`. Rythme de la partie (quand peut-on s'offrir chaque étape ?) :
+  `cargo run -p capybains --release --example rythme`.
 
 ## En ligne : le Hub mobile d'Epicube
 

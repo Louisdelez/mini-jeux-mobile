@@ -1,0 +1,28 @@
+[package]
+name = "capybains"
+description = "Capybains : un tycoon tout doux, des bains pastel dans les nuages (PWA Rust/WebAssembly)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+  "console", "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement",
+  "CanvasRenderingContext2d", "ImageData", "CssStyleDeclaration", "DomTokenList", "NodeList", "Node",
+  "Event", "EventTarget", "AddEventListenerOptions", "FocusOptions", "MouseEvent", "PointerEvent", "KeyboardEvent", "WheelEvent",
+  "Storage", "Navigator", "VisibilityState",
+  "WebGl2RenderingContext", "WebGlBuffer", "WebGlFramebuffer", "WebGlProgram", "WebGlShader",
+  "WebGlTexture", "WebGlUniformLocation", "WebGlVertexArrayObject", "WebGlActiveInfo",
+  "AudioContext", "BaseAudioContext", "AudioContextState", "AudioNode", "AudioParam", "AudioDestinationNode",
+  "AudioScheduledSourceNode", "OscillatorNode", "OscillatorType", "GainNode", "AudioBuffer",
+  "AudioBufferSourceNode", "BiquadFilterNode", "BiquadFilterType", "ConvolverNode", "DelayNode",
+  "DynamicsCompressorNode",
+]

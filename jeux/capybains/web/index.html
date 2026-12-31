@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Capybains</title>
+  <meta name="description" content="Un petit tycoon tout doux : ouvre des bains pastel dans les nuages et accueille des copains à poils et à plumes.">
+  <meta name="theme-color" content="#a8d8f0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Capybains">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="preload" href="police-gras.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="attente">
+  <canvas id="jeu" role="img" aria-label="Des îles pastel dans le ciel, avec des bains fumants où des animaux se détendent"></canvas>
+  <div id="etiquettes"></div>
+
+  <header id="barre">
+    <button id="b-album" class="rond cadre" data-cmd="album" aria-label="Copains" title="Copains"><i data-dessin="Copain"></i></button>
+    <div id="compteur" class="cadre"><i data-dessin="Yuzu"></i><b id="nombre">0</b></div>
+    <button id="b-reglages" class="rond cadre" data-cmd="reglages" aria-label="Réglages" title="Réglages"><i data-dessin="Rouage"></i></button>
+  </header>
+
+  <div id="ruban" class="cadre" role="status"></div>
+  <div id="main" aria-hidden="true"><i data-dessin="Main"></i></div>
+  <div id="conseil" class="cadre" role="status"></div>
+
+  <section id="fiche" class="panneau bas cadre" aria-labelledby="fiche-nom" tabindex="-1">
+    <div class="entete">
+      <button class="nu" data-cmd="precedent" aria-label="Lieu précédent"><i data-dessin="Gauche"></i></button>
+      <h2 id="fiche-nom"></h2>
+      <button class="nu" data-cmd="suivant" aria-label="Lieu suivant"><i data-dessin="Droite"></i></button>
+    </div>
+    <div id="fleurs" role="img"></div>
+    <p id="fiche-effet"></p>
+    <button id="embellir" class="gros cadre" data-cmd="embellir"><span>Embellir</span><i data-dessin="PetitYuzu"></i><b id="fiche-prix"></b></button>
+  </section>
+
+  <section id="album" class="panneau centre cadre" aria-labelledby="album-titre" tabindex="-1">
+    <div class="entete">
+      <h2 id="album-titre">Copains</h2>
+      <button class="nu" data-cmd="fermer" aria-label="Fermer"><i data-dessin="Croix"></i></button>
+    </div>
+    <div class="portrait"><canvas id="copain-image"></canvas></div>
+    <h3 id="copain-nom"></h3>
+    <p id="copain-mot"></p>
+    <div id="grille"></div>
+  </section>
+
+  <section id="reglages" class="panneau centre cadre" aria-labelledby="reglages-titre" tabindex="-1">
+    <div class="entete">
+      <h2 id="reglages-titre">Réglages</h2>
+      <button class="nu" data-cmd="fermer" aria-label="Fermer"><i data-dessin="Croix"></i></button>
+    </div>
+    <button id="r-musique" class="reglage" role="switch" data-cmd="musique" aria-checked="true"><span>Musique</span><span class="bascule"></span></button>
+    <button id="r-sons" class="reglage" role="switch" data-cmd="sons" aria-checked="true"><span>Sons</span><span class="bascule"></span></button>
+    <button id="r-recommencer" class="discret" data-cmd="recommencer">Recommencer à zéro</button>
+    <div id="r-certain">
+      <p>Tout effacer, vraiment ?</p>
+      <div class="choix">
+        <button class="petit cadre" data-cmd="garder">Non, je garde</button>
+        <button class="petit cadre" data-cmd="effacer">Oui</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="retour" class="panneau centre cadre" aria-labelledby="retour-titre" tabindex="-1">
+    <h2 id="retour-titre">Te revoilà !</h2>
+    <p>Pendant ton absence, tes copains t’ont laissé</p>
+    <div class="cadeau"><i data-dessin="Yuzu"></i><b id="retour-gain"></b></div>
+    <button class="gros cadre" data-cmd="merci"><span>Merci !</span></button>
+  </section>
+
+  <main id="titre">
+    <h1 aria-label="Capybains"><canvas id="logo"></canvas></h1>
+    <p>Des bains tout doux dans les nuages</p>
+    <button id="entrer" class="gros cadre" data-cmd="entrer"><span>Entrer</span></button>
+  </main>
+
+  <div id="voile"></div>
+  <div id="chargement" role="status">L’eau chauffe…</div>
+  <div id="bord-haut"></div>
+  <div id="bord-bas"></div>
+  <script type="module" src="demarrage.js"></script>
+</body>
+</html>

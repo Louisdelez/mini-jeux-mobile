@@ -42,6 +42,20 @@
         "jeux/billard/web"
       ],
       "port": 8139
+    },
+    {
+      "name": "capybains",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8140",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "jeux/capybains/web"
+      ],
+      "port": 8140
     }
   ]
 }
