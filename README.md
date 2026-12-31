@@ -192,6 +192,7 @@ Les jeux sont publiés dans la boutique **Epicube Hub mobile**, qui les héberge
 - Fourmis Gourmandes : <https://mobile.epicube.ch/jeux/fourmis-gourmandes/>
 - Billard : <https://mobile.epicube.ch/jeux/billard/>
 - Capybains : <https://mobile.epicube.ch/jeux/capybains/>
+- Mousseline : <https://mobile.epicube.ch/jeux/mousseline/>
 
 Le frontal d'epicube.ch sert le dossier `web/` de chaque jeu (fichiers statiques) sous
 `/jeux/<nom>/`. Plusieurs applications partagent donc la même adresse : chaque jeu garde ses
