@@ -13,6 +13,7 @@ sur iPhone, Android et PC depuis le navigateur, et jouables hors ligne.
 | `jeux/fourmis-gourmandes/` | **Fourmis Gourmandes** : des fourmis grignotent une image pixel par pixel |
 | `jeux/billard/` | **Billard** : le jeu de la 8, contre l'ordinateur, à deux ou à l'entraînement |
 | `jeux/capybains/` | **Capybains** : un tycoon tout doux en pixel art, des bains pastel dans les nuages |
+| `jeux/mousseline/` | **Mousseline** : une petite île à habiter, en pixel art : pêche, cueillette, voisins, maison à décorer |
 | `build.sh` | Compile un jeu en WASM et prépare sa PWA |
 | `serve.sh` | Sert un jeu en local (PC + téléphone du même Wi-Fi) |
 | `outils/icones.py` | Génère les icônes PNG de Tri de Potions (sans dépendance) |
@@ -20,6 +21,7 @@ sur iPhone, Android et PC depuis le navigateur, et jouables hors ligne.
 | `outils/icones_billard.py` | Génère les icônes PNG de Billard |
 | `outils/icones_capybains.py` | Génère les icônes PNG de Capybains |
 | `outils/police_capybains.py` | Génère la police en pixels de Capybains (normale et grasse) |
+| `outils/icones_mousseline.py` | Génère les icônes PNG de Mousseline (dessinées par le jeu) |
 
 ## Prérequis
 
@@ -153,6 +155,34 @@ statiques) :
 - **Musique** : écrite mesure par mesure pendant qu'on joue (`src/musique.rs`), sans aucun fichier son.
 - Tests : `cargo test -p capybains --release`. Rythme de la partie (quand peut-on s'offrir chaque étape ?) :
   `cargo run -p capybains --release --example rythme`.
+
+## Mousseline — règles
+
+```bash
+./build.sh mousseline
+./serve.sh mousseline 8141
+```
+
+- On s'installe sur une petite île avec sept voisins (et Ficelle, la marchande). **Rien à perdre, rien ne presse** :
+  pas de dette, pas d'énergie, pas de reproche quand on revient après longtemps.
+- **Toucher l'île** pour y marcher, ou glisser le doigt. Toucher un arbre le secoue, toucher l'eau lance la ligne
+  (toucher encore quand le flotteur plonge), toucher une bestiole la prend au filet. Les outils ne s'usent pas.
+- L'île suit **l'heure et la saison du téléphone** : veillée au coin du feu le soir, voisins endormis la nuit,
+  neige l'hiver, feux d'artifice au réveillon. Les réglages permettent de choisir une autre saison ou un autre ciel.
+- **Voisins** : papoter, offrir une trouvaille par jour (chacun a ses goûts), rendre un petit service. Un cœur gagné
+  apporte une lettre et un cadeau dans la boîte rose.
+- **Boutons** : la monnaie. Ficelle achète les trouvailles et renouvelle son étal chaque matin ; elle agrandit aussi
+  la maison et repeint le toit.
+- **Décorer** (le petit pot) : chez soi ou dehors, faire glisser les meubles, les retourner, les ranger.
+- **Carnet** : poissons, bestioles, coquillages, fruits et fleurs à trouver selon la saison, l'heure et le temps.
+  La mer apporte des coquillages à chaque marée, et une bouteille avec un message chaque jour. Le phare annonce le temps.
+- Au clavier : flèches (ou ZQSD), Espace pour agir, I pour le sac, C pour le carnet, Échap pour fermer.
+- La partie est sauvegardée dans le navigateur, toute seule (dormir dans son lit le fait aussi).
+- **Dessin** : tout est dessiné par le code, au pixel près, dans une petite image agrandie sans lissage
+  (`src/rendu.rs`, `src/scene.rs`). La simulation (`src/monde.rs`, `src/voisins.rs`) ne dépend pas du navigateur.
+- **Musique** : quatre airs, du matin à la nuit, écrits mesure par mesure (`src/musique.rs`), sans aucun fichier son.
+- Tests : `cargo test -p mousseline --lib`. Planches de dessins, sans navigateur :
+  `cargo run -p mousseline --example apercu -- scenes /tmp/scenes.png` (ou `persos`, `meubles`, `maisons`, `ile`…).
 
 ## En ligne : le Hub mobile d'Epicube
 

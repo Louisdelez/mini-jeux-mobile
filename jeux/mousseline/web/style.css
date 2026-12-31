@@ -1,0 +1,220 @@
+/* Mousseline : tout est mesuré en « pixels d'art » (--p), réglés par le jeu pour que l'interface et l'île
+   partagent exactement la même grille. */
+@font-face { font-family: Mousseline; font-weight: 400; src: url(police.woff) format("woff"); font-display: block; }
+@font-face { font-family: Mousseline; font-weight: 700; src: url(police-gras.woff) format("woff"); font-display: block; }
+
+:root {
+  --p: 2px;
+  --encre: #5a4655;
+  --doux: #8d7588;
+  --papier: #fffbf4;
+  --creux: #efe2e6;
+  --rose: #ffc4d2;
+  --rose-creux: #f79db5;
+  --miel: #ffe6a6;
+  --miel-creux: #f6cc77;
+  --menthe: #cdeeda;
+  --menthe-creux: #9ad6b8;
+  --haut: max(calc(var(--p) * 5), env(safe-area-inset-top));
+  --bas: max(calc(var(--p) * 6), env(safe-area-inset-bottom));
+  --cotes: max(calc(var(--p) * 6), env(safe-area-inset-left), env(safe-area-inset-right));
+  /* Coins arrondis en escalier. */
+  --coins: polygon(
+    0 calc(var(--p) * 4), var(--p) calc(var(--p) * 4), var(--p) calc(var(--p) * 2), calc(var(--p) * 2) calc(var(--p) * 2),
+    calc(var(--p) * 2) var(--p), calc(var(--p) * 4) var(--p), calc(var(--p) * 4) 0,
+    calc(100% - var(--p) * 4) 0, calc(100% - var(--p) * 4) var(--p), calc(100% - var(--p) * 2) var(--p),
+    calc(100% - var(--p) * 2) calc(var(--p) * 2), calc(100% - var(--p)) calc(var(--p) * 2),
+    calc(100% - var(--p)) calc(var(--p) * 4), 100% calc(var(--p) * 4),
+    100% calc(100% - var(--p) * 4), calc(100% - var(--p)) calc(100% - var(--p) * 4),
+    calc(100% - var(--p)) calc(100% - var(--p) * 2), calc(100% - var(--p) * 2) calc(100% - var(--p) * 2),
+    calc(100% - var(--p) * 2) calc(100% - var(--p)), calc(100% - var(--p) * 4) calc(100% - var(--p)), calc(100% - var(--p) * 4) 100%,
+    calc(var(--p) * 4) 100%, calc(var(--p) * 4) calc(100% - var(--p)), calc(var(--p) * 2) calc(100% - var(--p)),
+    calc(var(--p) * 2) calc(100% - var(--p) * 2), var(--p) calc(100% - var(--p) * 2), var(--p) calc(100% - var(--p) * 4), 0 calc(100% - var(--p) * 4)
+  );
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* « clip » : rien ne peut faire défiler la page, pas même le clavier qui cherche un champ hors de l'écran. */
+html, body { height: 100%; overflow: hidden; overflow: clip; overscroll-behavior: none; background: #a4e3e2; }
+body {
+  position: fixed; inset: 0;
+  font: 400 calc(var(--p) * 10) / calc(var(--p) * 13) Mousseline, ui-rounded, system-ui, sans-serif;
+  color: var(--encre);
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  font-synthesis: none; font-variant-ligatures: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+/* Installée sur iPhone, la page se croit plus courte que l'écran ; « 100vh » en donne la vraie hauteur. */
+@media (display-mode: standalone) { html, body { height: 100vh; } }
+canvas { image-rendering: pixelated; display: block; }
+i { display: inline-block; flex: none; }
+b, h1, h2, h3 { font-weight: 700; }
+h2, h3 { font-size: inherit; line-height: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus, section:focus { outline: none; }
+button:focus-visible { outline: var(--p) solid var(--encre); outline-offset: var(--p); }
+#jeu { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+/* ---------- Cadre en pixels : un trait prune, plus épais en bas, et un fond ---------- */
+.cadre { --fond: var(--papier); --relief: var(--creux); position: relative; isolation: isolate; }
+.cadre::before, .cadre::after { content: ""; position: absolute; z-index: -1; clip-path: var(--coins); pointer-events: none; }
+.cadre::before { inset: 0 0 calc(var(--p) * -1) 0; background: var(--encre); }
+.cadre::after { inset: var(--p); background: var(--fond); box-shadow: inset 0 calc(var(--p) * -2) 0 var(--relief); }
+button.cadre:active { translate: 0 var(--p); }
+button.cadre:active::before { bottom: 0; }
+
+/* ---------- Autour de l'île ---------- */
+#barre, #poche, #atelier { position: absolute; left: 0; right: 0; display: flex; padding: 0 var(--cotes); pointer-events: none; transition: translate .4s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; }
+#barre > *, #poche > *, #atelier > * { pointer-events: auto; }
+#barre { top: var(--haut); align-items: flex-start; gap: calc(var(--p) * 4); }
+#poche { bottom: var(--bas); align-items: flex-end; gap: calc(var(--p) * 6); }
+.rond { flex: none; width: calc(var(--p) * 24); height: calc(var(--p) * 24); display: grid; place-items: center; }
+/* Cible confortable pour le pouce, au-delà du dessin. */
+.rond i::before { content: ""; position: absolute; inset: calc(var(--p) * -3); }
+.rond i { translate: 0 calc(var(--p) * -1); }
+#horloge, #compteur { display: flex; align-items: center; gap: calc(var(--p) * 5); height: calc(var(--p) * 20); padding: 0 calc(var(--p) * 8) calc(var(--p) * 1); white-space: nowrap; pointer-events: none; }
+/* Pas assez de place : la date passe à la ligne, et disparaît. */
+#horloge { margin-right: auto; flex-wrap: wrap; overflow: hidden; row-gap: 0; min-width: 0; padding-bottom: calc(var(--p) * 2); }
+#horloge > * { height: calc(var(--p) * 18); line-height: calc(var(--p) * 17); }
+#horloge span { color: var(--doux); }
+#compteur { flex: none; padding-left: calc(var(--p) * 5); gap: calc(var(--p) * 3); }
+#compteur.hop i { animation: hop .3s; }
+@keyframes hop { 40% { translate: 0 calc(var(--p) * -3); } }
+#b-carnet { margin-right: auto; }
+#b-carnet.neuf i::after, #b-sac.neuf i::after { content: ""; position: absolute; top: calc(var(--p) * -1); right: calc(var(--p) * -1); width: calc(var(--p) * 5); height: calc(var(--p) * 5); background: var(--rose-creux); box-shadow: 0 0 0 var(--p) var(--encre); }
+#b-decorer { display: none; }
+.decorable #b-decorer { display: grid; }
+
+.gros { --fond: var(--rose); --relief: var(--rose-creux); min-height: calc(var(--p) * 25); padding: calc(var(--p) * 4) calc(var(--p) * 14) calc(var(--p) * 6); display: flex; align-items: center; justify-content: center; gap: calc(var(--p) * 4); font-weight: 700; }
+.nu { position: relative; display: grid; place-items: center; width: calc(var(--p) * 13); height: calc(var(--p) * 13); }
+.nu:active { translate: 0 var(--p); }
+.nu::after { content: ""; position: absolute; inset: calc(var(--p) * -6); }
+
+/* ---------- Atelier : décorer ---------- */
+#atelier { bottom: var(--bas); justify-content: center; align-items: center; gap: calc(var(--p) * 6); translate: 0 calc(100% + var(--bas) * 2); opacity: 0; }
+.atelier #atelier { translate: 0 0; opacity: 1; }
+.atelier #poche { translate: 0 calc(100% + var(--bas) * 2); opacity: 0; }
+body:not(.atelier) #atelier > * { pointer-events: none; }
+#atelier .rond[aria-disabled="true"] i { opacity: .3; }
+
+/* ---------- Dialogues ---------- */
+#dialogue {
+  position: absolute; left: 50%; bottom: calc(var(--bas) + var(--p) * 2); width: min(100% - var(--cotes) * 2, var(--p) * 230); translate: -50% calc(var(--p) * 14);
+  display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--p) * 13);
+  visibility: hidden; opacity: 0; pointer-events: none; transition: translate .25s cubic-bezier(.3, 1.4, .5, 1), opacity .15s, visibility 0s .25s;
+}
+.parle #dialogue { visibility: visible; opacity: 1; translate: -50% 0; pointer-events: auto; transition-delay: 0s; }
+.parle #poche, .page #poche { translate: 0 calc(100% + var(--bas) * 2); opacity: 0; }
+.parle #poche > *, .page #poche > *, .atelier #poche > * { pointer-events: none; }
+#bulle { align-self: stretch; min-height: calc(var(--p) * 70); padding: calc(var(--p) * 15) calc(var(--p) * 13) calc(var(--p) * 13); cursor: pointer; }
+#bulle p { text-wrap: pretty; }
+#a-dire { visibility: hidden; }
+#qui { position: absolute; left: calc(var(--p) * 8); top: calc(var(--p) * -9); height: calc(var(--p) * 19); display: grid; place-items: center; padding: 0 calc(var(--p) * 9) var(--p); --relief: color-mix(in srgb, var(--fond) 82%, var(--encre)); }
+#encore { position: absolute; right: calc(var(--p) * 9); bottom: calc(var(--p) * 7); visibility: hidden; animation: attend 1s infinite; }
+.suite #encore { visibility: visible; }
+@keyframes attend { 50% { translate: calc(var(--p) * 2) 0; } }
+#reponses { display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--p) * 5); }
+#reponses button { min-height: calc(var(--p) * 23); padding: calc(var(--p) * 3) calc(var(--p) * 11) calc(var(--p) * 5); animation: monte .25s backwards; }
+#reponses button:nth-child(2) { animation-delay: .05s; }
+#reponses button:nth-child(3) { animation-delay: .1s; }
+#reponses button:nth-child(4) { animation-delay: .15s; }
+#reponses .premier { --fond: var(--rose); --relief: var(--rose-creux); }
+@keyframes monte { 0% { opacity: 0; translate: 0 calc(var(--p) * 6); } }
+
+/* ---------- Page : sac, carnet, boutique, lettre, réglages… ---------- */
+#page {
+  position: absolute; left: 50%; top: 50%; width: min(100% - var(--p) * 10, var(--p) * 190); max-height: calc(100% - var(--haut) - var(--bas) - var(--p) * 8);
+  padding: calc(var(--p) * 9) calc(var(--p) * 9) calc(var(--p) * 11); display: flex; flex-direction: column; align-items: center; gap: calc(var(--p) * 6); text-align: center;
+  translate: -50% calc(-50% + var(--p) * 14); visibility: hidden; opacity: 0; pointer-events: none; transition: translate .28s cubic-bezier(.3, 1.3, .5, 1), opacity .18s, visibility 0s .28s;
+}
+.page #page { visibility: visible; opacity: 1; translate: -50% -50%; pointer-events: auto; transition-delay: 0s; }
+#page > * { flex: none; max-width: 100%; }
+#page > :empty { display: none; }
+.entete { align-self: stretch; display: flex; align-items: center; min-height: calc(var(--p) * 13); }
+.entete h2 { flex: 1; padding-left: calc(var(--p) * 13); }
+.fermee .entete .nu { display: none; }
+.fermee .entete h2 { padding-left: 0; }
+
+#onglets { align-self: stretch; display: flex; gap: calc(var(--p) * 2); background: linear-gradient(var(--creux) 0 0) bottom / 100% calc(var(--p) * 2) no-repeat; }
+#onglets button { flex: 1 1 auto; min-height: calc(var(--p) * 21); padding: 0 calc(var(--p) * 2) calc(var(--p) * 2); color: var(--doux); }
+#onglets button[aria-selected="true"] { color: var(--encre); font-weight: 700; background: linear-gradient(var(--rose-creux) 0 0) bottom / 100% calc(var(--p) * 2) no-repeat; }
+
+#portrait { display: grid; place-items: end center; width: calc(var(--p) * 70); height: calc(var(--p) * 56); padding-bottom: calc(var(--p) * 2); background: linear-gradient(#cfeaf4 0 58%, #c4e8a4 58%); clip-path: var(--coins); }
+.carte #portrait { width: auto; height: auto; padding: 0; background: none; }
+
+#champ { display: none; align-items: center; gap: calc(var(--p) * 6); }
+.nommer #champ { display: flex; }
+#nom { width: calc(var(--p) * 96); height: calc(var(--p) * 20); padding: 0 calc(var(--p) * 6) var(--p); font: inherit; font-weight: 700; color: var(--encre); background: var(--creux); border: 0; border-radius: 0; outline: none; clip-path: var(--coins); user-select: text; -webkit-user-select: text; }
+#nom:focus { background: var(--miel); }
+
+#lignes { align-self: stretch; display: grid; gap: calc(var(--p) * 2); }
+.ligne { display: grid; grid-template-columns: 1fr calc(var(--p) * 20) calc(var(--p) * 72) calc(var(--p) * 20); align-items: center; min-height: calc(var(--p) * 20); text-align: left; }
+.ligne > span { color: var(--doux); }
+.ligne > b { text-align: center; line-height: calc(var(--p) * 11); }
+.ligne button { height: calc(var(--p) * 20); display: grid; place-items: center; }
+.ligne button:active { translate: 0 var(--p); }
+.ligne .teinte { justify-self: center; width: calc(var(--p) * 34); height: calc(var(--p) * 12); clip-path: var(--coins); }
+
+#grille { flex: 0 1 auto !important; align-self: stretch; min-height: calc(var(--p) * 33); display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--p) * 32), 1fr)); gap: calc(var(--p) * 2); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
+#grille::-webkit-scrollbar { display: none; }
+.case { overflow: hidden; position: relative; display: grid; place-items: center; height: calc(var(--p) * 33); }
+.case::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--creux); opacity: .55; clip-path: var(--coins); }
+#grille { isolation: isolate; }
+.case[aria-pressed="true"]::before { background: var(--miel); opacity: 1; }
+.case small { position: absolute; right: calc(var(--p) * 3); bottom: 0; font-size: inherit; font-weight: 700; text-shadow: var(--p) 0 var(--papier), calc(var(--p) * -1) 0 var(--papier), 0 var(--p) var(--papier), 0 calc(var(--p) * -1) var(--papier); }
+.case .neuf { position: absolute; top: calc(var(--p) * 2); right: calc(var(--p) * 2); }
+
+#texte { text-wrap: pretty; }
+#signe { align-self: flex-end; color: var(--doux); }
+.lettre #texte { text-align: left; min-height: calc(var(--p) * 52); padding: 0 calc(var(--p) * 2); background: repeating-linear-gradient(transparent 0 calc(var(--p) * 12), var(--creux) calc(var(--p) * 12) calc(var(--p) * 13)); }
+#detail { align-self: stretch; min-height: calc(var(--p) * 48); display: flex; align-items: center; gap: calc(var(--p) * 7); text-align: left; padding: calc(var(--p) * 2) calc(var(--p) * 2) 0; }
+#detail > div { flex: 1; min-width: 0; }
+#detail p { color: var(--doux); }
+#detail .coeurs { display: flex; gap: calc(var(--p) * 2); margin: calc(var(--p) * 2) 0; }
+#actions { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--p) * 6); }
+#actions button { min-height: calc(var(--p) * 23); padding: calc(var(--p) * 3) calc(var(--p) * 10) calc(var(--p) * 5); display: flex; align-items: center; gap: calc(var(--p) * 4); }
+#actions .premier { --fond: var(--rose); --relief: var(--rose-creux); font-weight: 700; }
+#actions [aria-disabled="true"] { --fond: var(--papier); --relief: var(--creux); color: var(--doux); }
+
+/* ---------- Messages ---------- */
+#ruban, #conseil {
+  position: absolute; left: 50%; padding: calc(var(--p) * 5) calc(var(--p) * 10) calc(var(--p) * 7); max-width: calc(100% - var(--p) * 12);
+  text-align: center; text-wrap: balance; pointer-events: none; visibility: hidden; opacity: 0; transition: translate .35s cubic-bezier(.3, 1.5, .5, 1), opacity .25s, visibility 0s .35s;
+}
+#ruban { width: max-content; top: calc(var(--haut) + var(--p) * 26); translate: -50% calc(var(--p) * -12); display: flex; align-items: center; gap: calc(var(--p) * 6); font-weight: 700; }
+#ruban canvas { margin: calc(var(--p) * -3) 0 calc(var(--p) * -3) calc(var(--p) * -4); }
+#ruban span { display: grid; text-align: left; }
+#ruban small { font-size: inherit; font-weight: 400; color: var(--doux); }
+#conseil { bottom: calc(var(--bas) + var(--p) * 32); width: max-content; max-width: min(100% - var(--p) * 16, var(--p) * 172); translate: -50% calc(var(--p) * 12); }
+#ruban.la, #conseil.la { visibility: visible; opacity: 1; translate: -50% 0; transition-delay: 0s; }
+.parle #conseil, .page #conseil { opacity: 0; }
+
+/* ---------- Accueil ---------- */
+#titre {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--haut) + 8vh) calc(var(--p) * 6) calc(var(--bas) + 8vh); pointer-events: none; transition: opacity .5s, visibility 0s .5s; visibility: hidden; opacity: 0;
+}
+#titre p { margin-top: calc(var(--p) * 3); font-weight: 700; text-shadow: var(--p) 0 var(--papier), calc(var(--p) * -1) 0 var(--papier), 0 var(--p) var(--papier), 0 calc(var(--p) * -1) var(--papier), var(--p) var(--p) var(--papier), calc(var(--p) * -1) var(--p) var(--papier), var(--p) calc(var(--p) * -1) var(--papier), calc(var(--p) * -1) calc(var(--p) * -1) var(--papier); }
+#entrer { margin-top: auto; min-width: calc(var(--p) * 92); }
+.accueil #titre { visibility: visible; opacity: 1; transition-delay: 0s; }
+.accueil #entrer { pointer-events: auto; }
+.accueil #barre, .creation #barre { translate: 0 calc(-100% - var(--haut)); opacity: 0; }
+.accueil #poche, .creation #poche { translate: 0 calc(100% + var(--bas) * 2); opacity: 0; }
+.accueil #barre > *, .accueil #poche > *, .creation #barre > *, .creation #poche > * { pointer-events: none; }
+
+#chargement { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 calc(var(--p) * 16); text-align: center; background: linear-gradient(#a4e3e2, #fbebc6); pointer-events: none; transition: opacity .5s, visibility 0s .5s; visibility: hidden; opacity: 0; }
+.attente #chargement { visibility: visible; opacity: 1; transition: none; }
+/* Dans un onglet, Safari (iPhone, iPad) donne à ses barres la couleur de ce qui touche les bords de la
+   page (à partir de 6 pixels) : ici, l'herbe ou la nuit. Ailleurs, ces bandes cacheraient la vue pour rien. */
+#bord-haut, #bord-bas { position: fixed; left: 0; right: 0; height: max(6px, var(--p) * 3); pointer-events: none; display: none; background-color: #a4e3e2; }
+#bord-haut { top: 0; }
+#bord-bas { bottom: 0; }
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) { #bord-haut, #bord-bas { display: block; } }
+  /* Sur iPad, Safari n'a pas de barre en bas. */
+  @media (min-width: 600px) and (min-height: 600px) { #bord-bas { display: none; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #encore, #reponses button, #compteur.hop i { animation: none; }
+}

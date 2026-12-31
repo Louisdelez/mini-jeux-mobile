@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Mousseline</title>
+  <meta name="description" content="Une petite île pour souffler : pêche, cueille, décore ta maison et prends le goûter avec tes voisins à poils et à plumes.">
+  <meta name="theme-color" content="#a4e3e2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mousseline">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="preload" href="police.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="police-gras.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="attente">
+  <canvas id="jeu" role="img" aria-label="Une petite île en pixels pastel, avec des arbres fruitiers, une rivière et des maisons d’animaux"></canvas>
+
+  <header id="barre">
+    <div id="horloge" class="cadre"><b id="heure"></b><span id="date"></span></div>
+    <div id="compteur" class="cadre"><i data-dessin="Bouton"></i><b id="boutons">0</b></div>
+    <button class="rond cadre" data-cmd="reglages" aria-label="Réglages" title="Réglages"><i data-dessin="Rouage"></i></button>
+  </header>
+  <nav id="poche">
+    <button id="b-carnet" class="rond cadre" data-cmd="carnet" aria-label="Carnet" title="Carnet"><i data-dessin="Carnet"></i></button>
+    <button id="b-decorer" class="rond cadre" data-cmd="decorer" aria-label="Décorer" title="Décorer"><i data-dessin="Decorer"></i></button>
+    <button id="b-sac" class="rond cadre" data-cmd="sac" aria-label="Sac" title="Sac"><i data-dessin="Sac"></i></button>
+  </nav>
+
+  <div id="ruban" class="cadre" role="status"></div>
+  <div id="conseil" class="cadre" role="status"></div>
+
+  <div id="atelier">
+    <button id="a-tourner" class="rond cadre" data-cmd="tourner" aria-label="Retourner le meuble" title="Retourner"><i data-dessin="Tourner"></i></button>
+    <button id="a-ranger" class="rond cadre" data-cmd="ranger" aria-label="Ranger dans le sac" title="Ranger"><i data-dessin="Ranger"></i></button>
+    <button class="rond cadre" data-cmd="meubles" aria-label="Sortir un meuble du sac" title="Sortir un meuble"><i data-dessin="Sac"></i></button>
+    <button class="gros cadre" data-cmd="fini"><span>Fini</span></button>
+  </div>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="reponses"></div>
+    <div id="bulle" class="cadre" data-cmd="suite">
+      <h2 id="qui" class="cadre"></h2>
+      <p><span id="dit"></span><span id="a-dire"></span></p>
+      <i id="encore" data-dessin="Droite"></i>
+    </div>
+  </section>
+
+  <section id="page" class="cadre" role="dialog" aria-labelledby="page-titre" tabindex="-1">
+    <div class="entete">
+      <h2 id="page-titre"></h2>
+      <button class="nu" data-cmd="fermer" aria-label="Fermer"><i data-dessin="Croix"></i></button>
+    </div>
+    <div id="onglets" role="tablist"></div>
+    <div id="portrait"></div>
+    <label id="champ">Ton nom <input id="nom" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+    <div id="lignes"></div>
+    <div id="grille"></div>
+    <p id="texte"></p>
+    <p id="signe"></p>
+    <div id="detail"></div>
+    <div id="actions"></div>
+  </section>
+
+  <main id="titre">
+    <h1 aria-label="Mousseline"><canvas id="logo"></canvas></h1>
+    <p>Une petite île pour souffler</p>
+    <button id="entrer" class="gros cadre" data-cmd="entrer"><span>Entrer</span></button>
+  </main>
+
+  <div id="chargement" role="status">La marée apporte ton île…</div>
+  <div id="bord-haut"></div>
+  <div id="bord-bas"></div>
+  <script type="module" src="demarrage.js"></script>
+</body>
+</html>

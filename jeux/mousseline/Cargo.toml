@@ -1,0 +1,26 @@
+[package]
+name = "mousseline"
+description = "Mousseline : une petite île toute douce à habiter, en pixel art (PWA Rust/WebAssembly)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+  "console", "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlInputElement",
+  "CanvasRenderingContext2d", "ImageData", "CssStyleDeclaration", "DomTokenList", "NodeList", "Node",
+  "Event", "EventTarget", "AddEventListenerOptions", "MouseEvent", "PointerEvent", "KeyboardEvent",
+  "Storage", "Location", "Navigator", "VisibilityState",
+  "AudioContext", "BaseAudioContext", "AudioContextState", "AudioNode", "AudioParam", "AudioDestinationNode",
+  "AudioScheduledSourceNode", "OscillatorNode", "OscillatorType", "GainNode", "AudioBuffer",
+  "AudioBufferSourceNode", "BiquadFilterNode", "BiquadFilterType", "ConvolverNode", "DelayNode",
+  "DynamicsCompressorNode",
+]
