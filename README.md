@@ -14,6 +14,7 @@ sur iPhone, Android et PC depuis le navigateur, et jouables hors ligne.
 | `jeux/billard/` | **Billard** : le jeu de la 8, contre l'ordinateur, à deux ou à l'entraînement |
 | `jeux/capybains/` | **Capybains** : un tycoon tout doux en pixel art, des bains pastel dans les nuages |
 | `jeux/mousseline/` | **Mousseline** : une petite île à habiter, en pixel art : pêche, cueillette, voisins, maison à décorer |
+| `jeux/pompon/` | **Pompon** : une petite boule de poils à faire éclore, à câliner et à voir grandir, en pixel art |
 | `build.sh` | Compile un jeu en WASM et prépare sa PWA |
 | `serve.sh` | Sert un jeu en local (PC + téléphone du même Wi-Fi) |
 | `outils/icones.py` | Génère les icônes PNG de Tri de Potions (sans dépendance) |
@@ -22,6 +23,7 @@ sur iPhone, Android et PC depuis le navigateur, et jouables hors ligne.
 | `outils/icones_capybains.py` | Génère les icônes PNG de Capybains |
 | `outils/police_capybains.py` | Génère la police en pixels de Capybains (normale et grasse) |
 | `outils/icones_mousseline.py` | Génère les icônes PNG de Mousseline (dessinées par le jeu) |
+| `outils/icones_pompon.py` | Génère les icônes PNG de Pompon (dessinées par le jeu) |
 
 ## Prérequis
 
@@ -184,6 +186,37 @@ statiques) :
 - Tests : `cargo test -p mousseline --lib`. Planches de dessins, sans navigateur :
   `cargo run -p mousseline --example apercu -- scenes /tmp/scenes.png` (ou `persos`, `meubles`, `maisons`, `ile`…).
 
+## Pompon — règles
+
+```bash
+./build.sh pompon
+./serve.sh pompon 8142
+```
+
+- On reçoit un œuf : **le caresser** le réchauffe, puis il éclot. On donne un nom au petit pompon et on s'occupe de lui.
+- **Rien à perdre, jamais** : il ne tombe pas malade, ne se fâche pas et ne part pas. Même après une longue absence,
+  il a seulement un peu faim et très envie d'un câlin. Une petite bulle montre ce qui lui ferait plaisir.
+- **Cinq pièces**, en touchant les boutons du bas ou en glissant sur le décor :
+  - **Cuisine** : toucher un goûter, ou le porter jusqu'à lui. Les fraises ne manquent jamais, le frigo vend le reste.
+  - **Bain** : frotter avec l'éponge, rincer avec la douche.
+  - **Salon** : le caresser, lancer le ballon, ouvrir le coffre à jouets, choisir un disque.
+  - **Chambre** : éteindre la lampe pour le coucher, lire une histoire (étagère), l'habiller (armoire), et respirer
+    avec lui en touchant la veilleuse.
+  - **Jardin** : planter, arroser, récolter, relever une carte par jour dans la boîte rose.
+- **Trois petits jeux** sans défaite : pluie d'étoiles, petite chanson, cache-cache. Ils rapportent des étoiles, qui
+  servent aux goûters, aux chapeaux et à la décoration des pièces.
+- **Il grandit** : bébé, petit, puis grand. Sa forme finale dépend de ce qu'on aime faire ensemble ; huit pompons sont
+  à rencontrer dans l'album. Une fois grand, il finit par trouver un nouvel œuf dans le nid du jardin. Si on le ramène,
+  l'ancien s'installe au jardin, et on peut l'inviter à rentrer quand on veut.
+- La lumière, le ciel et le jardin suivent **l'heure et la saison du téléphone** (feux d'artifice au réveillon).
+- Au clavier : flèches gauche et droite pour changer de pièce, Échap pour fermer.
+- La partie est sauvegardée toute seule, dans le navigateur.
+- **Dessin** : tout est dessiné par le code, au pixel près (`src/pompon.rs`, `src/meubles.rs`, `src/scene.rs`).
+  La simulation (`src/partie.rs`, `src/monde.rs`, `src/minijeux.rs`) ne dépend pas du navigateur.
+- **Musique** : composée mesure par mesure (`src/musique.rs`), sans aucun fichier son.
+- Tests : `cargo test -p pompon --lib`. Planches de dessins, sans navigateur :
+  `cargo run -p pompon --example apercu -- scenes /tmp/scenes.png` (ou `pompons`, `chapeaux`, `objets`, `fonds`…).
+
 ## En ligne : le Hub mobile d'Epicube
 
 Les jeux sont publiés dans la boutique **Epicube Hub mobile**, qui les héberge :
@@ -193,6 +226,7 @@ Les jeux sont publiés dans la boutique **Epicube Hub mobile**, qui les héberge
 - Billard : <https://mobile.epicube.ch/jeux/billard/>
 - Capybains : <https://mobile.epicube.ch/jeux/capybains/>
 - Mousseline : <https://mobile.epicube.ch/jeux/mousseline/>
+- Pompon : <https://mobile.epicube.ch/jeux/pompon/>
 
 Le frontal d'epicube.ch sert le dossier `web/` de chaque jeu (fichiers statiques) sous
 `/jeux/<nom>/`. Plusieurs applications partagent donc la même adresse : chaque jeu garde ses

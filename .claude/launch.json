@@ -70,6 +70,20 @@
         "jeux/mousseline/web"
       ],
       "port": 8141
+    },
+    {
+      "name": "pompon",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8142",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "jeux/pompon/web"
+      ],
+      "port": 8142
     }
   ]
 }
