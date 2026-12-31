@@ -57,6 +57,11 @@ pub fn demarrer() -> Result<(), JsValue> {
         }
     });
 
+    // Au doigt, le moteur de Safari n'envoie pas toujours de clic à un élément qui n'est ni un bouton ni
+    // écouté directement : la bulle a donc sa propre écoute.
+    let bulle = doc.get_element_by_id("bulle").ok_or("#bulle manque")?;
+    ecouter(&bulle, "click", &jeu, |j, _: Event| j.commander("suite", 0));
+
     // Doigt, souris, stylet
     ecouter(&canvas, "pointerdown", &jeu, |j, e: PointerEvent| {
         if e.button() == 0 {

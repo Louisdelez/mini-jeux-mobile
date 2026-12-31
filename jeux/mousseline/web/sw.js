@@ -1,6 +1,6 @@
 // Service worker : le jeu fonctionne hors ligne une fois installé.
 // VERSION est mise à jour automatiquement par build.sh à chaque compilation.
-const VERSION = '20261231-194020';
+const VERSION = '20261231-194912';
 const CACHE = `mousseline-${VERSION}`;
 const FICHIERS = [
   './',

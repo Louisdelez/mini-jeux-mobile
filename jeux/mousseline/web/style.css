@@ -153,7 +153,7 @@ body:not(.atelier) #atelier > * { pointer-events: none; }
 .ligne > b { text-align: center; line-height: calc(var(--p) * 11); }
 .ligne button { height: calc(var(--p) * 20); display: grid; place-items: center; }
 .ligne button:active { translate: 0 var(--p); }
-.ligne .teinte { justify-self: center; width: calc(var(--p) * 34); height: calc(var(--p) * 12); clip-path: var(--coins); }
+.ligne .teinte { margin: 0 auto; width: calc(var(--p) * 34); height: calc(var(--p) * 12); clip-path: var(--coins); }
 
 #grille { flex: 0 1 auto !important; align-self: stretch; min-height: calc(var(--p) * 33); display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--p) * 32), 1fr)); gap: calc(var(--p) * 2); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
 #grille::-webkit-scrollbar { display: none; }
