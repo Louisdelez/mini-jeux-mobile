@@ -146,6 +146,7 @@ body:not(.atelier) #atelier > * { pointer-events: none; }
 .nommer #champ { display: flex; }
 #nom { width: calc(var(--p) * 96); height: calc(var(--p) * 20); padding: 0 calc(var(--p) * 6) var(--p); font: inherit; font-weight: 700; color: var(--encre); background: var(--creux); border: 0; border-radius: 0; outline: none; clip-path: var(--coins); user-select: text; -webkit-user-select: text; }
 #nom:focus { background: var(--miel); }
+#nom::placeholder { color: var(--doux); opacity: 1; font-weight: 400; }
 
 #lignes { align-self: stretch; display: grid; gap: calc(var(--p) * 2); }
 .ligne { display: grid; grid-template-columns: 1fr calc(var(--p) * 20) calc(var(--p) * 72) calc(var(--p) * 20); align-items: center; min-height: calc(var(--p) * 20); text-align: left; }
@@ -181,7 +182,7 @@ body:not(.atelier) #atelier > * { pointer-events: none; }
   position: absolute; left: 50%; padding: calc(var(--p) * 5) calc(var(--p) * 10) calc(var(--p) * 7); max-width: calc(100% - var(--p) * 12);
   text-align: center; text-wrap: balance; pointer-events: none; visibility: hidden; opacity: 0; transition: translate .35s cubic-bezier(.3, 1.5, .5, 1), opacity .25s, visibility 0s .35s;
 }
-#ruban { width: max-content; top: calc(var(--haut) + var(--p) * 26); translate: -50% calc(var(--p) * -12); display: flex; align-items: center; gap: calc(var(--p) * 6); font-weight: 700; }
+#ruban { z-index: 1; width: max-content; top: calc(var(--haut) + var(--p) * 26); translate: -50% calc(var(--p) * -12); display: flex; align-items: center; gap: calc(var(--p) * 6); font-weight: 700; }
 #ruban canvas { margin: calc(var(--p) * -3) 0 calc(var(--p) * -3) calc(var(--p) * -4); }
 #ruban span { display: grid; text-align: left; }
 #ruban small { font-size: inherit; font-weight: 400; color: var(--doux); }

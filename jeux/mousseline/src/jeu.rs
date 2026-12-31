@@ -1551,7 +1551,7 @@ impl Jeu {
         let nom = self.ui.nom();
         if nom.is_empty() {
             self.audio.non();
-            self.ui.annoncer(None, "Un petit nom ?", "Celui que tu veux.", 2.4);
+            self.ui.viser_nom();
             return;
         }
         self.monde.partie.nom = nom.clone();

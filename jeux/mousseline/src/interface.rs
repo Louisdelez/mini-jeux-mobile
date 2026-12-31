@@ -441,6 +441,11 @@ impl Interface {
         self.el("nom").unchecked_into::<HtmlInputElement>().set_value(nom);
     }
 
+    /// Ouvre le champ du nom, avec le clavier du téléphone.
+    pub fn viser_nom(&self) {
+        let _ = self.el("nom").focus();
+    }
+
     /// Le joueur est en train d'écrire : les touches sont pour le champ.
     pub fn ecrit(&self) -> bool {
         self.doc.active_element().is_some_and(|e| e.id() == "nom")
