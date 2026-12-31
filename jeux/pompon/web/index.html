@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Pompon</title>
+  <meta name="description" content="Une petite boule de poils à faire éclore, à câliner et à voir grandir. Rien à rater, rien ne presse.">
+  <meta name="theme-color" content="#ffe3e4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pompon">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="preload" href="police.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="police-gras.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="attente">
+  <canvas id="jeu" role="img" aria-label="Une petite maison en pixels pastel, où vit une boule de poils toute ronde"></canvas>
+
+  <header id="barre">
+    <button id="b-moi" class="cadre" data-cmd="fiche" aria-label="Sa fiche"><canvas id="coeur"></canvas><b id="prenom"></b></button>
+    <div id="compteur" class="cadre"><i data-dessin="PetiteEtoile"></i><b id="etoiles">0</b></div>
+    <button id="b-menu" class="rond cadre" data-cmd="menu" aria-label="Menu"><i data-dessin="Menu"></i></button>
+  </header>
+  <div id="partie">
+    <div id="guide" class="cadre" role="status"></div>
+    <button class="rond cadre" data-cmd="quitter" aria-label="Arrêter"><i data-dessin="Croix"></i></button>
+  </div>
+  <nav id="pieces" aria-label="Les pièces">
+    <button id="p-0" class="cadre" data-cmd="aller" data-n="0" aria-label="Cuisine"><canvas id="n-cuisine"></canvas></button>
+    <button id="p-1" class="cadre" data-cmd="aller" data-n="1" aria-label="Salle de bain"><canvas id="n-bain"></canvas></button>
+    <button id="p-2" class="cadre" data-cmd="aller" data-n="2" aria-label="Salon"><canvas id="n-salon"></canvas></button>
+    <button id="p-3" class="cadre" data-cmd="aller" data-n="3" aria-label="Chambre"><canvas id="n-chambre"></canvas></button>
+    <button id="p-4" class="cadre" data-cmd="aller" data-n="4" aria-label="Jardin"><canvas id="n-jardin"></canvas></button>
+  </nav>
+
+  <div id="ruban" class="cadre" role="status"></div>
+  <div id="conseil" class="cadre" role="status"></div>
+
+  <section id="page" class="cadre" role="dialog" aria-labelledby="page-titre" tabindex="-1">
+    <div class="entete">
+      <h2 id="page-titre"></h2>
+      <button class="nu" data-cmd="fermer" aria-label="Fermer"><i data-dessin="Croix"></i></button>
+    </div>
+    <div id="onglets" role="tablist"></div>
+    <div id="lignes"></div>
+    <div id="grille"></div>
+    <p id="texte"></p>
+    <p id="signe"></p>
+    <label id="champ"><span>Son nom</span> <input id="nom" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+    <div id="detail"></div>
+    <div id="actions"></div>
+  </section>
+
+  <main id="titre">
+    <h1>Pompon</h1>
+    <button id="entrer" class="gros cadre" data-cmd="entrer"><span>Entrer</span></button>
+  </main>
+
+  <div id="chargement" role="status">On prépare le nid…</div>
+  <div id="bord-haut"></div>
+  <div id="bord-bas"></div>
+  <script type="module" src="demarrage.js"></script>
+</body>
+</html>
